@@ -83,7 +83,7 @@
   <main>
     <div class="header">
       <h1>Moneto - Datenschutzerklaerung / Privacy Policy</h1>
-      <p class="muted">Letzte Aktualisierung / Last updated: 28. Februar 2026</p>
+      <p class="muted">Letzte Aktualisierung / Last updated: 19. Juli 2026</p>
       <p class="lang-nav"><a href="#de">Deutsch</a> <a href="#en">English</a></p>
       <p>Diese Seite beschreibt, wie Moneto Daten verarbeitet. Diese Fassung ist fuer App Store Connect und Endnutzer bestimmt.</p>
     </div>
@@ -96,19 +96,26 @@
 
       <h3>2) Welche Daten werden verarbeitet?</h3>
       <ul>
-        <li><strong>Finanzdaten:</strong> z. B. Budgets, Ausgaben, Kategorien, Abonnements, Betraege und Zeitpunkte.</li>
-        <li><strong>Kennungen:</strong> Bei aktivierter Haushaltsfunktion wird eine Firebase-Benutzerkennung (<code>uid</code>) verwendet (auch bei anonymer Anmeldung).</li>
+        <li><strong>Finanzdaten:</strong> z. B. Budgets, Ausgaben, Kategorien, Abonnements, Sparziele, Betraege und Zeitpunkte.</li>
+        <li><strong>Kennungen:</strong> Bei aktivierter Haushaltsfunktion wird eine Firebase-Benutzerkennung (<code>uid</code>) verwendet (auch bei anonymer Anmeldung). Bei aktivem iCloud-Sync erfolgt die Zuordnung ueber deine Apple-ID (von Apple verwaltet).</li>
         <li><strong>Benutzerinhalte:</strong> Frei eingegebene Inhalte wie Kategorie- oder Eintragsnamen.</li>
+        <li><strong>Benachrichtigungsinhalte:</strong> Bei aktivierten Erinnerungen koennen z. B. Abo-Namen oder Kategoriebezeichnungen in lokalen System-Benachrichtigungen erscheinen (Sperrbildschirm).</li>
       </ul>
 
       <h3>3) Zweck der Verarbeitung</h3>
-      <p>Die Verarbeitung erfolgt ausschliesslich fuer <strong>App-Funktionalitaet</strong>, insbesondere zum Speichern, Synchronisieren und Anzeigen deiner Budget- und Finanzdaten.</p>
+      <p>Die Verarbeitung erfolgt ausschliesslich fuer <strong>App-Funktionalitaet</strong>: Speichern, Anzeigen, optionales Synchronisieren, lokale Erinnerungen (z. B. Abo-Verlaengerungen, Budget-Ueberschreitungen) sowie optionales manuelles Backup/Wiederherstellen.</p>
 
       <h3>4) Lokale Speicherung</h3>
-      <p>Daten werden lokal auf deinem Geraet gespeichert (z. B. Core Data, UserDefaults) damit die App funktioniert.</p>
+      <p>Daten werden lokal auf deinem Geraet gespeichert (z. B. Core Data, UserDefaults, App-Group fuer Widgets), damit die App und Widgets funktionieren. Bei aktivem iCloud-Sync zusaetzlich in deiner privaten iCloud (CloudKit / Key-Value Store) unter deiner Apple-ID.</p>
+      <p><strong>Manuelles Backup:</strong> Wenn du unter Einstellungen ein JSON-Backup exportierst, speicherst du eine Kopie deiner Finanzdaten an einem von dir gewaehlten Ort (z. B. Dateien-App, iCloud Drive, Drittanbieter). Moneto laedt diese Datei nicht auf eigene Server. Fuer den Schutz dieser Datei bist du selbst verantwortlich.</p>
 
       <h3>5) Cloud-Synchronisierung (optional)</h3>
-      <p>Wenn du die Haushaltsfunktion nutzt, werden Daten ueber Firebase-Dienste synchronisiert (Firebase Auth und Firestore). Ohne Haushaltsfunktion findet keine entsprechende Cloud-Synchronisierung statt.</p>
+      <p>Es gibt zwei getrennte Sync-Wege:</p>
+      <ul>
+        <li><strong>Persoenlicher Multi-Geraet-Sync:</strong> Ueber Apple iCloud / CloudKit (Private Database) und iCloud Key-Value Store – nur wenn iCloud-Sync in den Einstellungen aktiv ist und eine Apple-ID mit iCloud verfuegbar ist. Synchronisiert werden deine persoenlichen Finanzdaten und ausgewaehlte Einstellungen (z. B. Waehrung, Finanzmonat, Monatsbudgets, Sparziele).</li>
+        <li><strong>Haushalt:</strong> Wenn du die Haushaltsfunktion nutzt, werden geteilte Daten ueber Firebase-Dienste synchronisiert (Firebase Auth und Firestore) – zum Teilen mit anderen Personen.</li>
+      </ul>
+      <p>Ohne die jeweilige Funktion findet keine entsprechende Cloud-Synchronisierung statt. Kein Tracking, keine Werbung.</p>
 
       <div class="notice">
         <strong>Hinweis:</strong> Moneto verwendet laut aktuellem Stand keine Werbe-SDKs und kein App-Tracking fuer Marketingzwecke.
@@ -122,13 +129,13 @@
       </ul>
 
       <h3>7) Datenweitergabe</h3>
-      <p>Eine Weitergabe erfolgt nur soweit technisch fuer den App-Betrieb erforderlich (z. B. an Firebase als eingesetzten Infrastruktur-Dienst bei aktiver Haushaltsfunktion).</p>
+      <p>Eine Weitergabe erfolgt nur soweit technisch fuer den App-Betrieb erforderlich (z. B. an Apple iCloud bei aktivem persoenlichem Sync bzw. an Firebase bei aktiver Haushaltsfunktion).</p>
 
       <h3>8) Datensicherheit</h3>
       <p>Es werden angemessene technische und organisatorische Massnahmen eingesetzt, um Daten vor unbefugtem Zugriff zu schuetzen.</p>
 
       <h3>9) Loeschung und Kontrolle</h3>
-      <p>Du kannst App-Daten durch Loeschen von Eintraegen in der App oder durch Entfernen der App vom Geraet loeschen. Bei aktiver Haushaltsfunktion koennen synchronisierte Daten entsprechend in den Haushaltsfunktionen entfernt werden.</p>
+      <p>Du kannst App-Daten durch Loeschen von Eintraegen, «Alle Daten loeschen» oder durch Entfernen der App vom Geraet loeschen. App entfernen loescht nicht automatisch iCloud-Daten auf anderen Geraeten – Sync ausschalten und Daten loeschen bzw. dein iCloud-Konto pruefen. Bei aktiver Haushaltsfunktion koennen synchronisierte Daten entsprechend in den Haushaltsfunktionen entfernt werden. Exportierte Backup-Dateien bleiben dort, wo du sie gespeichert hast, und muessen ggf. manuell geloescht werden. Geplante lokale Benachrichtigungen kannst du in den Systemeinstellungen bzw. in der App deaktivieren.</p>
 
       <h3>10) Kontakt</h3>
       <p>Bei Datenschutzanfragen nutze bitte die in App Store Connect hinterlegte Support-Kontaktmoeglichkeit der App.</p>
@@ -142,19 +149,26 @@
 
       <h3>2) What data is processed?</h3>
       <ul>
-        <li><strong>Financial data:</strong> budgets, expenses, categories, subscriptions, amounts, and dates.</li>
-        <li><strong>Identifiers:</strong> When household sync is enabled, a Firebase user identifier (<code>uid</code>) is used (including anonymous sign-in).</li>
+        <li><strong>Financial data:</strong> budgets, expenses, categories, subscriptions, savings goals, amounts, and dates.</li>
+        <li><strong>Identifiers:</strong> When household sync is enabled, a Firebase user identifier (<code>uid</code>) is used (including anonymous sign-in). With iCloud Sync enabled, association is via your Apple ID (managed by Apple).</li>
         <li><strong>User content:</strong> user-provided labels and names such as custom categories.</li>
+        <li><strong>Notification content:</strong> When reminders are enabled, local system notifications may show details such as subscription names or category labels (including on the lock screen).</li>
       </ul>
 
       <h3>3) Purpose of processing</h3>
-      <p>Data is processed solely for <strong>app functionality</strong>, especially to store, sync, and display your budgeting and finance data.</p>
+      <p>Data is processed solely for <strong>app functionality</strong>: storing, displaying, optional syncing, local reminders (e.g. subscription renewals, budget overrun alerts), and optional manual backup/restore.</p>
 
       <h3>4) Local storage</h3>
-      <p>Data is stored locally on your device (for example Core Data and UserDefaults) so the app can function.</p>
+      <p>Data is stored locally on your device (for example Core Data, UserDefaults, and an App Group for widgets) so the app and widgets can function. With iCloud Sync enabled, also in your private iCloud (CloudKit / Key-Value Store) under your Apple ID.</p>
+      <p><strong>Manual backup:</strong> If you export a JSON backup in Settings, you save a copy of your financial data to a location you choose (e.g. Files app, iCloud Drive, third-party storage). Moneto does not upload that file to its own servers. You are responsible for protecting that file.</p>
 
       <h3>5) Cloud sync (optional)</h3>
-      <p>If you use household features, data may be synchronized via Firebase services (Firebase Auth and Firestore). Without household features, this sync is not used.</p>
+      <p>There are two separate sync paths:</p>
+      <ul>
+        <li><strong>Personal multi-device sync:</strong> Via Apple iCloud / CloudKit (Private Database) and iCloud Key-Value Store – only when iCloud Sync is enabled in Settings and an Apple ID with iCloud is available. This syncs your personal finance data and selected settings (e.g. currency, finance month, monthly budgets, savings goals).</li>
+        <li><strong>Household:</strong> If you use household features, shared data may be synchronized via Firebase services (Firebase Auth and Firestore) to share with other people.</li>
+      </ul>
+      <p>Without the respective feature, that sync is not used. No tracking, no ads.</p>
 
       <div class="notice">
         <strong>Note:</strong> Based on the current implementation, Moneto does not use ad SDKs and does not perform marketing tracking.
@@ -168,13 +182,13 @@
       </ul>
 
       <h3>7) Data sharing</h3>
-      <p>Data is shared only as technically required to provide app functionality (for example with Firebase infrastructure when household sync is enabled).</p>
+      <p>Data is shared only as technically required to provide app functionality (for example with Apple iCloud when personal sync is enabled, or with Firebase when household sync is enabled).</p>
 
       <h3>8) Data security</h3>
       <p>Reasonable technical and organizational measures are used to protect data against unauthorized access.</p>
 
       <h3>9) Deletion and control</h3>
-      <p>You can delete data from within the app or by removing the app from your device. For household sync, synchronized data can be removed through household management features.</p>
+      <p>You can delete data from within the app, use "Delete all data", or by removing the app from your device. Removing the app does not automatically delete iCloud data on other devices – turn sync off and delete data, or check your iCloud account. For household sync, synchronized data can be removed through household management features. Exported backup files remain where you saved them and must be deleted manually if needed. You can disable scheduled local notifications in system settings or in the app.</p>
 
       <h3>10) Contact</h3>
       <p>For privacy requests, please use the app support contact listed in App Store Connect.</p>
