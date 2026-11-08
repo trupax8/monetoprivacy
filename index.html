@@ -83,119 +83,165 @@
   <main>
     <div class="header">
       <h1>Moneto - Datenschutzerklaerung / Privacy Policy</h1>
-      <p class="muted">Letzte Aktualisierung / Last updated: 19. Juli 2026</p>
+      <p class="muted">Letzte Aktualisierung / Last updated: 8. November 2026 / November 8, 2026</p>
       <p class="lang-nav"><a href="#de">Deutsch</a> <a href="#en">English</a></p>
-      <p>Diese Seite beschreibt, wie Moneto Daten verarbeitet. Diese Fassung ist fuer App Store Connect und Endnutzer bestimmt.</p>
+      <p>Diese Seite beschreibt, wie Moneto Daten verarbeitet. Diese Fassung ist fuer den App Store, Google Play und Endnutzer bestimmt.</p>
     </div>
 
     <section id="de" class="section">
       <h2>Datenschutzerklaerung (Deutsch)</h2>
 
       <h3>1) Verantwortliche App</h3>
-      <p>Moneto ist eine Budget- und Finanzverwaltungs-App fuer iOS.</p>
+      <p>Moneto ist eine Budget- und Finanzverwaltungs-App fuer iOS und Android.</p>
 
       <h3>2) Welche Daten werden verarbeitet?</h3>
       <ul>
         <li><strong>Finanzdaten:</strong> z. B. Budgets, Ausgaben, Kategorien, Abonnements, Sparziele, Betraege und Zeitpunkte.</li>
-        <li><strong>Kennungen:</strong> Bei aktivierter Haushaltsfunktion wird eine Firebase-Benutzerkennung (<code>uid</code>) verwendet (auch bei anonymer Anmeldung). Bei aktivem iCloud-Sync erfolgt die Zuordnung ueber deine Apple-ID (von Apple verwaltet).</li>
         <li><strong>Benutzerinhalte:</strong> Frei eingegebene Inhalte wie Kategorie- oder Eintragsnamen.</li>
+        <li><strong>Kennungen:</strong> Bei aktivierter Haushaltsfunktion eine anonyme technische Benutzerkennung und dein Name im Haushalt.</li>
         <li><strong>Benachrichtigungsinhalte:</strong> Bei aktivierten Erinnerungen koennen z. B. Abo-Namen oder Kategoriebezeichnungen in lokalen System-Benachrichtigungen erscheinen (Sperrbildschirm).</li>
+        <li><strong>Support-Anfragen:</strong> Wenn du das Support-Formular nutzt, deine Nachricht und E-Mail-Adresse.</li>
+        <li><strong>Nutzungsstatistik und Absturzberichte:</strong> Nur mit deiner Einwilligung (siehe Punkt 7).</li>
       </ul>
 
       <h3>3) Zweck der Verarbeitung</h3>
-      <p>Die Verarbeitung erfolgt ausschliesslich fuer <strong>App-Funktionalitaet</strong>: Speichern, Anzeigen, optionales Synchronisieren, lokale Erinnerungen (z. B. Abo-Verlaengerungen, Budget-Ueberschreitungen) sowie optionales manuelles Backup/Wiederherstellen.</p>
+      <p>Die Verarbeitung erfolgt fuer die <strong>App-Funktionalitaet</strong>: Speichern, Anzeigen, optionales Teilen im Haushalt, lokale Erinnerungen (z. B. Abo-Verlaengerungen, Budget-Ueberschreitungen) sowie optionales manuelles Backup/Wiederherstellen. Nur wenn du einwilligst, zusaetzlich fuer <strong>Fehlerbehebung und Produktverbesserung</strong> (siehe Punkt 7).</p>
 
       <h3>4) Lokale Speicherung</h3>
-      <p>Daten werden lokal auf deinem Geraet gespeichert (z. B. Core Data, UserDefaults, App-Group fuer Widgets), damit die App und Widgets funktionieren. Bei aktivem iCloud-Sync zusaetzlich in deiner privaten iCloud (CloudKit / Key-Value Store) unter deiner Apple-ID.</p>
-      <p><strong>Manuelles Backup:</strong> Wenn du unter Einstellungen ein JSON-Backup exportierst, speicherst du eine Kopie deiner Finanzdaten an einem von dir gewaehlten Ort (z. B. Dateien-App, iCloud Drive, Drittanbieter). Moneto laedt diese Datei nicht auf eigene Server. Fuer den Schutz dieser Datei bist du selbst verantwortlich.</p>
-
-      <h3>5) Cloud-Synchronisierung (optional)</h3>
-      <p>Es gibt zwei getrennte Sync-Wege:</p>
+      <p>Daten werden standardmaessig lokal auf deinem Geraet gespeichert, damit die App und Widgets funktionieren:</p>
       <ul>
-        <li><strong>Persoenlicher Multi-Geraet-Sync:</strong> Ueber Apple iCloud / CloudKit (Private Database) und iCloud Key-Value Store – nur wenn iCloud-Sync in den Einstellungen aktiv ist und eine Apple-ID mit iCloud verfuegbar ist. Synchronisiert werden deine persoenlichen Finanzdaten und ausgewaehlte Einstellungen (z. B. Waehrung, Finanzmonat, Monatsbudgets, Sparziele).</li>
-        <li><strong>Haushalt:</strong> Wenn du die Haushaltsfunktion nutzt, werden geteilte Daten ueber Firebase-Dienste synchronisiert (Firebase Auth und Firestore) – zum Teilen mit anderen Personen.</li>
+        <li><strong>iOS:</strong> in einer SQLite-Datenbank in der App Group (auch fuer Widgets und Kurzbefehle), in den App-Einstellungen und im Schluesselbund.</li>
+        <li><strong>Android:</strong> in einer SQLite-Datenbank im App-Speicher und in den App-Einstellungen. PIN, Haushaltsschluessel und Anmeldung sind mit einem Schluessel aus dem Android-Keystore verschluesselt. Die Android-Sicherung (Google) kann die Datenbank und die App-Einstellungen mitsichern, nie aber PIN, Schluessel oder Anmeldung.</li>
       </ul>
-      <p>Ohne die jeweilige Funktion findet keine entsprechende Cloud-Synchronisierung statt. Kein Tracking, keine Werbung.</p>
+      <p><strong>Manuelles Backup:</strong> Wenn du unter Einstellungen ein JSON-Backup exportierst, speicherst du eine Kopie deiner Finanzdaten an einem von dir gewaehlten Ort (z. B. Dateien-App, Cloud-Speicher, Drittanbieter). Moneto laedt diese Datei nicht auf eigene Server. Fuer den Schutz dieser Datei bist du selbst verantwortlich.</p>
+
+      <h3>5) Haushalt (optional)</h3>
+      <p>Wenn du die Haushaltsfunktion nutzt, werden die geteilten Eintraege ueber <strong>Supabase</strong> mit Servern in der <strong>Schweiz (Zuerich)</strong> synchronisiert. Die Inhalte werden schon auf deinem Geraet verschluesselt, bevor sie hochgeladen werden (Ende-zu-Ende-Verschluesselung). Nur die Mitglieder des Haushalts koennen sie lesen, der Server nicht. Die Anmeldung ist anonym, ohne E-Mail. Der Server sieht nur technische Metadaten (Haushalts- und Mitgliedskennungen, Mitgliedsnamen, Eintragsart, Loeschmarkierung, Zeitstempel) und bei Anfragen deine IP-Adresse.</p>
+      <p>Ohne Haushalt findet keine Synchronisierung deiner Eintraege statt.</p>
+
+      <h3>6) Weitere Online-Dienste</h3>
+      <ul>
+        <li><strong>Mindestversion und Korrekturen:</strong> Beim Start fragt die App bei Supabase die Mindestversion ab, und expo-updates prueft bei Expo (u.expo.dev) auf Korrekturen. Dabei werden nur technisch noetige Daten uebertragen (z. B. IP-Adresse, App-Version, Plattform), keine Finanzdaten.</li>
+        <li><strong>Support-Formular:</strong> Art der Anfrage, Nachricht, E-Mail-Adresse, App-Version und Geraetemodell gehen an Formspree.</li>
+      </ul>
+      <p>Den frueheren iCloud-Sync gibt es nicht mehr, und Firebase wird nicht mehr genutzt. Haushaltsdaten, die noch bei Firebase liegen, werden nach einer Uebergangsfrist bei Firebase geloescht.</p>
+
+      <h3>7) Nutzungsstatistik und Absturzberichte</h3>
+      <p>Nur wenn du einwilligst, sendet Moneto anonyme Nutzungsstatistik und Absturzberichte. Standard ist aus. Grundlage ist deine Einwilligung.</p>
+      <ul>
+        <li><strong>Anbieter:</strong> PostHog Inc., EU Cloud mit Servern in Frankfurt (Deutschland).</li>
+        <li><strong>Zweck:</strong> Fehler beheben und Moneto verbessern.</li>
+        <li><strong>Gesendete Daten:</strong> Nutzungsereignisse und Bildschirmnamen (z. B. App geoeffnet, Bildschirm angezeigt, Eintrag gespeichert – ohne Inhalt oder Kennungen), ausgewaehlte App-Einstellungen (ob Budget, Finanzen, Haushalt oder App-Sperre eingeschaltet sind, Erscheinungsbild), Update-Kanal und -Version, Geraetemodell, Betriebssystem, App-Version, Sprache, Zeitzone und eine anonyme Installations-ID. Anzahlen werden nur als grobe Bereiche gesendet.</li>
+        <li><strong>Absturzberichte:</strong> Technische Angaben zum Fehler. Aus den Fehlermeldungen der App werden vor dem Senden Zahlen und Texte in Anfuehrungszeichen entfernt. Bei Abstuerzen auf Systemebene wird die technische Absturzmeldung des Systems unveraendert gesendet.</li>
+        <li><strong>Nie gesendet:</strong> Betraege, Namen von Eintraegen, Kategorien, Sparzielen oder Haushalten, Notizen und Suchtexte.</li>
+        <li><strong>IP-Adresse:</strong> Wird nicht gespeichert.</li>
+        <li><strong>Aufbewahrung:</strong> Die Daten werden nur begrenzt aufbewahrt und danach automatisch geloescht.</li>
+        <li><strong>Widerruf:</strong> Jederzeit unter Einstellungen → Datenschutz. Danach wird nichts mehr gesendet, und die anonyme ID wird auf dem Geraet geloescht. «Alle Daten loeschen» loescht sie ebenfalls.</li>
+      </ul>
 
       <div class="notice">
-        <strong>Hinweis:</strong> Moneto verwendet laut aktuellem Stand keine Werbe-SDKs und kein App-Tracking fuer Marketingzwecke.
+        <strong>Hinweis:</strong> Moneto verwendet keine Werbe-SDKs und kein App-Tracking fuer Marketingzwecke.
       </div>
 
-      <h3>6) Tracking, Werbung und Analyse</h3>
+      <h3>8) Tracking und Werbung</h3>
       <ul>
-        <li>Kein Drittanbieter-Werbetracking.</li>
-        <li>Keine Nutzung von Finanzdaten fuer personalisierte Werbung.</li>
-        <li>Keine Verarbeitung von Finanzdaten fuer Tracking-Zwecke.</li>
+        <li>Keine Werbung und kein Drittanbieter-Werbetracking.</li>
+        <li>Kein Tracking ueber Apps und Websites anderer Anbieter hinweg; Moneto nutzt keine Werbe-ID.</li>
+        <li>Keine Nutzung oder Weitergabe von Finanzdaten fuer Werbung.</li>
       </ul>
 
-      <h3>7) Datenweitergabe</h3>
-      <p>Eine Weitergabe erfolgt nur soweit technisch fuer den App-Betrieb erforderlich (z. B. an Apple iCloud bei aktivem persoenlichem Sync bzw. an Firebase bei aktiver Haushaltsfunktion).</p>
+      <h3>9) Datenweitergabe</h3>
+      <p>Eine Weitergabe erfolgt nur soweit fuer den App-Betrieb noetig: an Supabase bei aktiver Haushaltsfunktion (nur verschluesselte Inhalte), an Expo fuer Korrekturen, an Formspree bei einer Support-Anfrage und, nur mit deiner Einwilligung, an PostHog. Deine Daten werden nicht verkauft.</p>
 
-      <h3>8) Datensicherheit</h3>
-      <p>Es werden angemessene technische und organisatorische Massnahmen eingesetzt, um Daten vor unbefugtem Zugriff zu schuetzen.</p>
+      <h3>10) Datensicherheit</h3>
+      <p>Die Uebertragung erfolgt verschluesselt. Haushaltsinhalte sind Ende-zu-Ende-verschluesselt. Zusaetzlich werden angemessene technische und organisatorische Massnahmen eingesetzt, um Daten vor unbefugtem Zugriff zu schuetzen.</p>
 
-      <h3>9) Loeschung und Kontrolle</h3>
-      <p>Du kannst App-Daten durch Loeschen von Eintraegen, «Alle Daten loeschen» oder durch Entfernen der App vom Geraet loeschen. App entfernen loescht nicht automatisch iCloud-Daten auf anderen Geraeten – Sync ausschalten und Daten loeschen bzw. dein iCloud-Konto pruefen. Bei aktiver Haushaltsfunktion koennen synchronisierte Daten entsprechend in den Haushaltsfunktionen entfernt werden. Exportierte Backup-Dateien bleiben dort, wo du sie gespeichert hast, und muessen ggf. manuell geloescht werden. Geplante lokale Benachrichtigungen kannst du in den Systemeinstellungen bzw. in der App deaktivieren.</p>
+      <h3 id="loeschung">11) Loeschung und Kontrolle</h3>
+      <p>Du kannst App-Daten durch Loeschen von Eintraegen, «Alle Daten loeschen» oder durch Entfernen der App vom Geraet loeschen. Trittst du aus einem Haushalt aus, werden deine Mitgliedschaft und dein Name auf dem Server geloescht; bereits geteilte Eintraege bleiben verschluesselt im Haushalt, bis er aufgeloest wird. Loest du ihn auf, werden alle seine Server-Daten geloescht. Anonyme Konten ohne Haushalt werden automatisch geloescht, sobald sie aelter als 30 Tage sind. «Alle Daten loeschen» loescht auch die anonyme ID der Nutzungsstatistik und schaltet sie aus; bereits gesendete Nutzungsdaten werden nach Ablauf der Aufbewahrungsfrist geloescht. Exportierte Backup-Dateien bleiben dort, wo du sie gespeichert hast, und muessen ggf. manuell geloescht werden. Geplante lokale Benachrichtigungen kannst du in den Systemeinstellungen bzw. in der App deaktivieren.</p>
+      <p><strong>Loeschung beantragen:</strong> Kannst oder moechtest du Daten nicht selbst in der App loeschen, schreib uns ueber Einstellungen → Support kontaktieren oder an die E-Mail-Adresse im Store-Eintrag bei Google Play bzw. im App Store. Wir loeschen dann die Daten auf unseren Servern, die wir dir zuordnen koennen. Die Nutzungsstatistik ist anonym und laesst sich dir nicht zuordnen; sie wird nach Ablauf der Aufbewahrungsfrist automatisch geloescht.</p>
 
-      <h3>10) Kontakt</h3>
-      <p>Bei Datenschutzanfragen nutze bitte die in App Store Connect hinterlegte Support-Kontaktmoeglichkeit der App.</p>
+      <h3>12) Kontakt</h3>
+      <p>Bei Datenschutzanfragen nutze bitte die im App Store bzw. bei Google Play hinterlegte Support-Kontaktmoeglichkeit der App.</p>
     </section>
 
     <section id="en" class="section">
       <h2>Privacy Policy (English)</h2>
 
       <h3>1) App Controller</h3>
-      <p>Moneto is an iOS app for budgeting and personal finance management.</p>
+      <p>Moneto is an app for budgeting and personal finance management on iOS and Android.</p>
 
       <h3>2) What data is processed?</h3>
       <ul>
         <li><strong>Financial data:</strong> budgets, expenses, categories, subscriptions, savings goals, amounts, and dates.</li>
-        <li><strong>Identifiers:</strong> When household sync is enabled, a Firebase user identifier (<code>uid</code>) is used (including anonymous sign-in). With iCloud Sync enabled, association is via your Apple ID (managed by Apple).</li>
         <li><strong>User content:</strong> user-provided labels and names such as custom categories.</li>
+        <li><strong>Identifiers:</strong> When household sync is enabled, an anonymous technical user identifier and your name in the household.</li>
         <li><strong>Notification content:</strong> When reminders are enabled, local system notifications may show details such as subscription names or category labels (including on the lock screen).</li>
+        <li><strong>Support requests:</strong> If you use the support form, your message and email address.</li>
+        <li><strong>Usage statistics and crash reports:</strong> Only with your consent (see section 7).</li>
       </ul>
 
       <h3>3) Purpose of processing</h3>
-      <p>Data is processed solely for <strong>app functionality</strong>: storing, displaying, optional syncing, local reminders (e.g. subscription renewals, budget overrun alerts), and optional manual backup/restore.</p>
+      <p>Data is processed for <strong>app functionality</strong>: storing, displaying, optional sharing in a household, local reminders (e.g. subscription renewals, budget overrun alerts), and optional manual backup/restore. Only if you consent, also for <strong>fixing bugs and improving the product</strong> (see section 7).</p>
 
       <h3>4) Local storage</h3>
-      <p>Data is stored locally on your device (for example Core Data, UserDefaults, and an App Group for widgets) so the app and widgets can function. With iCloud Sync enabled, also in your private iCloud (CloudKit / Key-Value Store) under your Apple ID.</p>
-      <p><strong>Manual backup:</strong> If you export a JSON backup in Settings, you save a copy of your financial data to a location you choose (e.g. Files app, iCloud Drive, third-party storage). Moneto does not upload that file to its own servers. You are responsible for protecting that file.</p>
-
-      <h3>5) Cloud sync (optional)</h3>
-      <p>There are two separate sync paths:</p>
+      <p>By default, data is stored locally on your device so the app and widgets can function:</p>
       <ul>
-        <li><strong>Personal multi-device sync:</strong> Via Apple iCloud / CloudKit (Private Database) and iCloud Key-Value Store – only when iCloud Sync is enabled in Settings and an Apple ID with iCloud is available. This syncs your personal finance data and selected settings (e.g. currency, finance month, monthly budgets, savings goals).</li>
-        <li><strong>Household:</strong> If you use household features, shared data may be synchronized via Firebase services (Firebase Auth and Firestore) to share with other people.</li>
+        <li><strong>iOS:</strong> in an SQLite database in the App Group (also used by widgets and shortcuts), in the app settings and in the Keychain.</li>
+        <li><strong>Android:</strong> in an SQLite database in the app storage and in the app settings. PIN, household key and sign-in are encrypted with a key held in the Android Keystore. The Android backup (Google) can include the database and the app settings, but never the PIN, keys or sign-in.</li>
       </ul>
-      <p>Without the respective feature, that sync is not used. No tracking, no ads.</p>
+      <p><strong>Manual backup:</strong> If you export a JSON backup in Settings, you save a copy of your financial data to a location you choose (e.g. Files app, cloud storage, third-party storage). Moneto does not upload that file to its own servers. You are responsible for protecting that file.</p>
+
+      <h3>5) Household (optional)</h3>
+      <p>If you use the household feature, shared entries are synchronized via <strong>Supabase</strong> with servers in <strong>Switzerland (Zurich)</strong>. Content is encrypted on your device before it is uploaded (end-to-end encryption). Only household members can read it, the server cannot. Sign-in is anonymous, without an email address. The server only sees technical metadata (household and member identifiers, member names, entry type, deletion flag, timestamps) and your IP address with each request.</p>
+      <p>Without a household, your entries are not synchronized.</p>
+
+      <h3>6) Other online services</h3>
+      <ul>
+        <li><strong>Minimum version and fixes:</strong> At launch the app asks Supabase for the minimum version, and expo-updates checks Expo (u.expo.dev) for fixes. Only technically necessary data is transferred (for example IP address, app version, platform), no financial data.</li>
+        <li><strong>Support form:</strong> Request type, your message, email address, app version and device model are sent to Formspree.</li>
+      </ul>
+      <p>The former iCloud sync is no longer available, and Firebase is no longer used. Household data still stored with Firebase will be deleted from Firebase after a transition period.</p>
+
+      <h3>7) Usage statistics and crash reports</h3>
+      <p>Only if you consent, Moneto sends anonymous usage statistics and crash reports. It is off by default. The legal basis is your consent.</p>
+      <ul>
+        <li><strong>Provider:</strong> PostHog Inc., EU Cloud with servers in Frankfurt (Germany).</li>
+        <li><strong>Purpose:</strong> Fixing bugs and improving Moneto.</li>
+        <li><strong>Data sent:</strong> Usage events and screen names (for example app opened, screen viewed, entry saved – without content or identifiers), selected app settings (whether budget, finances, household or app lock are turned on, appearance), update channel and version, device model, operating system, app version, language, time zone and an anonymous installation ID. Counts are only sent as rough ranges.</li>
+        <li><strong>Crash reports:</strong> Technical details about the error. Numbers and quoted text are removed from the app's error messages before sending. For crashes at system level, the system's technical crash message is sent unchanged.</li>
+        <li><strong>Never sent:</strong> Amounts, names of entries, categories, savings goals or households, notes and search text.</li>
+        <li><strong>IP address:</strong> Not stored.</li>
+        <li><strong>Retention:</strong> Data is kept for a limited time only and then deleted automatically.</li>
+        <li><strong>Withdrawal:</strong> At any time in Settings → Privacy. After that nothing is sent, and the anonymous ID is deleted from the device. "Delete all data" deletes it as well.</li>
+      </ul>
 
       <div class="notice">
-        <strong>Note:</strong> Based on the current implementation, Moneto does not use ad SDKs and does not perform marketing tracking.
+        <strong>Note:</strong> Moneto does not use ad SDKs and does not perform marketing tracking.
       </div>
 
-      <h3>6) Tracking, advertising, and analytics</h3>
+      <h3>8) Tracking and advertising</h3>
       <ul>
-        <li>No third-party ad tracking.</li>
-        <li>No use of financial data for personalized advertising.</li>
-        <li>No use of financial data for cross-app tracking purposes.</li>
+        <li>No ads and no third-party ad tracking.</li>
+        <li>No tracking across other companies' apps and websites; Moneto does not use an advertising ID.</li>
+        <li>No use or sharing of financial data for advertising.</li>
       </ul>
 
-      <h3>7) Data sharing</h3>
-      <p>Data is shared only as technically required to provide app functionality (for example with Apple iCloud when personal sync is enabled, or with Firebase when household sync is enabled).</p>
+      <h3>9) Data sharing</h3>
+      <p>Data is shared only as needed to run the app: with Supabase when household sync is enabled (encrypted content only), with Expo for fixes, with Formspree for a support request and, only with your consent, with PostHog. Your data is not sold.</p>
 
-      <h3>8) Data security</h3>
-      <p>Reasonable technical and organizational measures are used to protect data against unauthorized access.</p>
+      <h3>10) Data security</h3>
+      <p>Data is transferred encrypted. Household content is end-to-end encrypted. In addition, reasonable technical and organizational measures are used to protect data against unauthorized access.</p>
 
-      <h3>9) Deletion and control</h3>
-      <p>You can delete data from within the app, use "Delete all data", or by removing the app from your device. Removing the app does not automatically delete iCloud data on other devices – turn sync off and delete data, or check your iCloud account. For household sync, synchronized data can be removed through household management features. Exported backup files remain where you saved them and must be deleted manually if needed. You can disable scheduled local notifications in system settings or in the app.</p>
+      <h3 id="deletion">11) Deletion and control</h3>
+      <p>You can delete data from within the app, use "Delete all data", or remove the app from your device. If you leave a household, your membership and name are deleted from the server; entries you already shared stay encrypted in the household until it is dissolved. If you dissolve it, all of its server data is deleted. Anonymous accounts without a household are deleted automatically once they are older than 30 days. "Delete all data" also deletes the anonymous ID used for usage statistics and turns sharing off; usage data already sent is deleted when its retention period ends. Exported backup files remain where you saved them and must be deleted manually if needed. You can disable scheduled local notifications in system settings or in the app.</p>
+      <p><strong>Requesting deletion:</strong> If you cannot or do not want to delete data yourself in the app, contact us via Settings → Contact support or at the email address listed on Google Play or in the App Store. We will then delete the data on our servers that we can link to you. Usage statistics are anonymous and cannot be linked to you; they are deleted automatically when their retention period ends.</p>
 
-      <h3>10) Contact</h3>
-      <p>For privacy requests, please use the app support contact listed in App Store Connect.</p>
+      <h3>12) Contact</h3>
+      <p>For privacy requests, please use the app support contact listed in the App Store or on Google Play.</p>
     </section>
 
     <footer>
-      Moneto Privacy Policy - bilingual version for App Store listing.
+      Moneto Privacy Policy - bilingual version for App Store and Google Play listings.
     </footer>
   </main>
 </body>
